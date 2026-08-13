@@ -22,7 +22,7 @@
       "outputs": ["{projectRoot}/dist/bundle-isolation"],
       "metadata": {
         "technologies": ["webpack"],
-        "description": "Assert entry points do not bundle tabster, Griffel or react-icons"
+        "description": "Assert entry points do not bundle tabster, Griffel, react-icons or react-portal"
       }
     }
   }
