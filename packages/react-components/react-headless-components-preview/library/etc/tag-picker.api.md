@@ -50,7 +50,7 @@ import { useTagPickerContext_unstable } from '@fluentui/react-tag-picker';
 import { useTagPickerContextValues } from '@fluentui/react-tag-picker';
 
 // @public
-export const renderTagPicker: (state: TagPickerState, contextValues: TagPickerContextValues) => JSXElement;
+export const renderTagPicker: (state: Omit<TagPickerState, "appearance" | "size" | "inline" | "mountNode">, contextValues: TagPickerContextValues) => JSXElement;
 
 export { renderTagPickerButton }
 

@@ -14,8 +14,15 @@ import type { TagPickerContextValues, TagPickerSlots, TagPickerState } from './T
  * consumers decide where the popover lives. Portalling is a presentation concern and is left out
  * on purpose, which also keeps the portal package (and the styling runtime it pulls in) out of the
  * bundle.
+ *
+ * `appearance`, `size`, `inline` and `mountNode` are intentionally omitted from the render
+ * contract: this renderer is always in-flow and styling-agnostic, so it never reads those
+ * presentation/portal fields even though they exist on the shared {@link TagPickerState}.
  */
-export const renderTagPicker = (state: TagPickerState, contextValues: TagPickerContextValues): JSXElement => {
+export const renderTagPicker = (
+  state: Omit<TagPickerState, 'appearance' | 'size' | 'inline' | 'mountNode'>,
+  contextValues: TagPickerContextValues,
+): JSXElement => {
   assertSlots<TagPickerSlots>(state);
 
   return (
